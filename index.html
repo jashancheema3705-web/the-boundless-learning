@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Boundless Learning | Class 7 Science</title>
+<style>
+:root{
+  --blue:#2457a6;--dark:#17345f;--light:#edf4ff;
+  --gold:#f3bd55;--ink:#263449;--muted:#718096;
+  --white:#fff;--green:#21875c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f8fc;color:var(--ink)}
+header{background:linear-gradient(120deg,#17345f,#3478c7);color:white;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--gold)}
+header small{display:block;margin-top:6px;color:#d8e6fa}
+nav{background:white;padding:12px 5%;display:flex;gap:9px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0000000c}
+nav button,.btn{border:0;border-radius:8px;padding:10px 14px;background:#edf3fb;color:var(--dark);font-weight:600;cursor:pointer}
+nav button:hover,.btn:hover{background:#dceaff}
+nav button.active,.primary{background:var(--blue);color:white}
+main{max-width:1150px;margin:auto;padding:28px 20px}
+section.page{display:none}
+section.page.active{display:block}
+.hero{padding:35px;border-radius:18px;background:linear-gradient(120deg,#e3eeff,#fff5df);margin-bottom:24px}
+.hero h1{font-size:36px;color:var(--dark);margin:0 0 12px}
+.hero p{max-width:650px;line-height:1.7}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:1.5px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border:1px solid #e6ebf3;border-radius:13px;padding:20px;box-shadow:0 4px 14px #243c5b08}
+.card h3{color:var(--dark);margin-top:5px}
+.card p{line-height:1.6;color:var(--muted);font-size:14px}
+.chapter-card{cursor:pointer;transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:#9bbbea}
+.number{background:var(--light);color:var(--blue);font-weight:800;width:37px;height:37px;display:grid;place-items:center;border-radius:10px}
+h2{color:var(--dark);font-size:27px}
+h3{color:var(--dark)}
+.muted{color:var(--muted)}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin:20px 0}
+.stat{flex:1;min-width:130px;background:white;padding:18px;border-radius:12px;border:1px solid #e6ebf3}
+.stat strong{display:block;font-size:27px;color:var(--blue);margin-bottom:5px}
+.stat span{font-size:13px;color:var(--muted)}
+.progress{height:9px;background:#e8edf5;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--green);width:0;transition:.3s}
+.lesson{background:white;padding:23px;border-radius:13px;margin:15px 0;border:1px solid #e5eaf2;line-height:1.75}
+.lesson h3{margin-top:0}
+.lesson ul{padding-left:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.question{padding:17px 0;border-bottom:1px solid #e8edf4}
+.question label{display:block;padding:7px 0;cursor:pointer}
+input[type=radio]{margin-right:8px}
+.result{padding:15px;border-radius:10px;background:#edf8f2;margin-top:15px;display:none}
+input[type=text],textarea{width:100%;padding:12px;border:1px solid #d9e1ed;border-radius:9px;font:inherit}
+textarea{min-height:90px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.vocab div{background:white;padding:15px;border-radius:10px;border:1px solid #e5eaf2}
+.vocab b{color:var(--blue)}
+footer{text-align:center;padding:30px;background:#17345f;color:#d8e6fa;margin-top:40px;line-height:1.7}
+a{color:var(--blue)}
+.chatbox{background:white;border:1px solid #e1e7f0;border-radius:14px;overflow:hidden}
+.chatmessages{height:300px;overflow-y:auto;padding:18px}
+.message{padding:12px 15px;margin:10px 0;border-radius:12px;max-width:85%;line-height:1.5}
+.bot{background:#edf4ff}
+.user{background:#e7f6ed;margin-left:auto}
+.chatinput{display:flex;gap:8px;padding:12px;border-top:1px solid #eee}
+.chatinput input{flex:1;min-width:0}
+@media(max-width:600px){.hero{padding:23px}.hero h1{font-size:28px}nav{position:relative}main{padding:20px 13px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">The Boundless <span>Learning.</span></div>
+  <small>CLASS 7 · NCERT SCIENCE · LEARN WITHOUT LIMITS</small>
+ </div>
+ <div>📚 Explore · Understand · Discover</div>
+</header>
+
+<nav id="nav">
+ <button class="active" onclick="showPage('home',this)">Home</button>
+ <button onclick="showPage('chapters',this)">Chapters</button>
+ <button onclick="showPage('notes',this)">Important Notes</button>
+ <button onclick="showPage('worksheets',this)">Worksheets</button>
+ <button onclick="showPage('quizzes',this)">Quizzes</button>
+ <button onclick="showPage('vocabulary',this)">Vocabulary</button>
+ <button onclick="showPage('assistant',this)">Science Assistant</button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eyebrow">YOUR DIGITAL SCIENCE CLASSROOM</div>
+  <h1>Curiosity has no limits.</h1>
+  <p>Welcome to The Boundless Learning. Understand science through simple lessons, useful notes, interactive worksheets, quizzes and educational videos.</p>
+  <button class="btn primary" onclick="showPage('chapters')">Start Learning →</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>10</strong><span>Science chapters</span></div>
+  <div class="stat"><strong>10</strong><span>Worksheets</span></div>
+  <div class="stat"><strong>10</strong><span>Chapter quizzes</span></div>
+  <div class="stat"><strong id="completed">0</strong><span>Completed worksheets</span></div>
+ </div>
+ <h2>Your learning progress</h2>
+ <div class="progress"><div id="homeProgress"></div></div>
+ <p class="muted" id="progressText">Complete worksheets to track your progress.</p>
+ <h2>Explore your classroom</h2>
+ <div class="grid">
+  <div class="card"><h3>📖 Learn</h3><p>Explore ten science chapters with three learning sections each.</p></div>
+  <div class="card"><h3>📝 Practice</h3><p>Attempt chapter worksheets and receive marks automatically.</p></div>
+  <div class="card"><h3>🎯 Test yourself</h3><p>Take separate chapter quizzes to check your understanding.</p></div>
+  <div class="card"><h3>💬 Ask questions</h3><p>Use the Science Assistant for help with science concepts.</p></div>
+ </div>
+</section>
+
+<section class="page" id="chapters">
+ <h2>Science Chapters</h2>
+ <p class="muted">Older NCERT Class 7 Science textbook · First 10 chapters.</p>
+ <div class="grid" id="chapterGrid"></div>
+</section>
+
+<section class="page" id="chapterDetail">
+ <button class="btn" onclick="showPage('chapters')">← All chapters</button>
+ <div id="chapterContent"></div>
+</section>
+
+<section class="page" id="notes">
+ <h2>Important Science Notes</h2>
+ <p class="muted">Quick revision points from all ten chapters.</p>
+ <div id="notesContent"></div>
+</section>
+
+<section class="page" id="worksheets">
+ <h2>Chapter Worksheets</h2>
+ <p class="muted">Each worksheet carries 10 marks. Choose a chapter, answer all five questions and submit.</p>
+ <div class="grid" id="worksheetGrid"></div>
+</section>
+
+<section class="page" id="worksheetDetail">
+ <button class="btn" onclick="showPage('worksheets')">← All worksheets</button>
+ <div id="worksheetContent"></div>
+</section>
+
+<section class="page" id="quizzes">
+ <h2>Science Quiz Centre</h2>
+ <p class="muted">Test your knowledge separately from the worksheets.</p>
+ <div class="grid" id="quizGrid"></div>
+</section>
+
+<section class="page" id="quizDetail">
+ <button class="btn" onclick="showPage('quizzes')">← All quizzes</button>
+ <div id="quizContent"></div>
+</section>
+
+<section class="page" id="vocabulary">
+ <h2>Digital Science Vocabulary</h2>
+ <p class="muted">Learn important scientific words and their simple meanings.</p>
+ <input type="text" id="vocabSearch" placeholder="Search a science word..." oninput="renderVocab()">
+ <div class="vocab" id="vocabGrid" style="margin-top:18px"></div>
+</section>
+
+<section class="page" id="assistant">
+ <h2>💬 Science Assistant</h2>
+ <p class="muted">Ask a question about Class 7 Science. This built-in demonstration assistant uses a prepared science knowledge base; it is not connected to a live AI service.</p>
+ <div class="chatbox">
+  <div class="chatmessages" id="messages">
+   <div class="message bot">Hello! I am your Science Assistant. Ask me about plants, animals, heat, acids, soil, weather and more.</div>
+  </div>
+  <div class="chatinput">
+   <input id="chatInput" placeholder="Ask a science question..." onkeydown="if(event.key==='Enter')sendMessage()">
+   <button class="btn primary" onclick="sendMessage()">Send</button>
+  </div>
+ </div>
+ <p class="muted">Try: "What is photosynthesis?" or "Explain respiration."</p>
+</section>
+
+</main>
+
+<footer>
+ <strong>The Boundless Learning</strong><br>
+ Class 7 NCERT Science Learning Platform<br>
+ Learn something new every day. Keep questioning. Keep discovering.<br>
+ <small>Educational resource · Based on the older NCERT textbook</small>
+</footer>
+
+<script>
+const chapters=[
+{
+title:"Nutrition in Plants",icon:"🌱",
+lessons:[
+["1. What is Nutrition?","All living organisms need food to obtain energy, grow, repair damaged parts and carry out life processes. The process of taking in food and using it for growth and health is called nutrition.","There are two major modes of nutrition: autotrophic and heterotrophic. Green plants generally make their own food, while animals depend on plants or other animals."],
+["2. Photosynthesis","Green plants prepare their own food through a process called photosynthesis. They use carbon dioxide from the air and water from the soil in the presence of sunlight and chlorophyll.","Chlorophyll is the green pigment in leaves that absorbs sunlight. Oxygen is released during photosynthesis. Leaves are commonly called the food factories of plants."],
+["3. Other Modes of Nutrition","Some plants cannot obtain all their nutrients in the usual way. Cuscuta takes food from another plant and is called a parasite. Insectivorous plants such as pitcher plants trap insects to obtain nutrients.","Fungi such as mushrooms obtain nutrients from dead and decaying matter. This is called saprotrophic nutrition. Certain organisms live together and benefit from each other; this is called symbiosis."]
+],
+notes:["Photosynthesis is the process by which green plants prepare food.","Chlorophyll absorbs sunlight.","Stomata are tiny openings in leaves for gas exchange.","Cuscuta is a parasitic plant.","Mushrooms show saprotrophic nutrition."],
+worksheet:[
+["What is nutrition?","The process of taking in and using food","The process of sleeping","The process of breathing","The process of moving",0],
+["Which pigment makes leaves green?","Haemoglobin","Chlorophyll","Melanin","Iodine",1],
+["Which gas is released during photosynthesis?","Nitrogen","Carbon dioxide","Oxygen","Hydrogen",2],
+["Cuscuta is an example of a:","Parasite","Autotroph","Producer","Insectivore",0],
+["Mushrooms obtain food by:","Photosynthesis","Saprotrophic nutrition","Insect hunting","Autotrophic nutrition",1]],
+quiz:[
+["What is the food-making process in green plants called?","Photosynthesis","Respiration","Digestion","Transpiration",0],
+["Which part of a plant usually absorbs sunlight?","Root","Flower","Leaf","Fruit",2],
+["What is the role of stomata?","Absorb minerals","Exchange gases","Make seeds","Store food",1]]
+},
+{
+title:"Nutrition in Animals",icon:"🐄",
+lessons:[
+["1. Steps of Nutrition","Animals cannot prepare their own food. They obtain it from plants or other animals. Nutrition in animals involves five main steps: ingestion, digestion, absorption, assimilation and egestion.","Ingestion means taking in food. Digestion breaks complex food into simpler substances. Absorption moves digested nutrients into the blood. Assimilation is their use by the body. Egestion removes undigested food."],
+["2. Human Digestive System","The human digestive system includes the mouth, food pipe, stomach, small intestine, large intestine, rectum and anus. Digestion begins in the mouth.","Saliva contains an enzyme that begins the digestion of starch. The stomach produces digestive juices and churns food. Most digestion and absorption of nutrients occur in the small intestine."],
+["3. Digestion in Other Animals","Ruminants such as cows swallow grass and later bring partially digested food back to the mouth for chewing. This is called rumination.","Amoeba captures food using finger-like projections called pseudopodia. Food is enclosed in a food vacuole where digestion takes place."]
+],
+notes:["The five steps are ingestion, digestion, absorption, assimilation and egestion.","Saliva starts starch digestion.","The small intestine absorbs digested nutrients.","Ruminants chew cud.","Amoeba uses pseudopodia to capture food."],
+worksheet:[
+["Where does digestion begin in humans?","Stomach","Mouth","Large intestine","Liver",1],
+["Which organ absorbs most digested nutrients?","Small intestine","Food pipe","Rectum","Mouth",0],
+["What is chewing cud called?","Assimilation","Rumination","Egestion","Absorption",1],
+["Which organism uses pseudopodia?","Cow","Human","Amoeba","Fish",2],
+["Which substance in saliva helps digest starch?","Enzyme","Oxygen","Chlorophyll","Bile",0]],
+quiz:[
+["What connects the mouth to the stomach?","Small intestine","Food pipe","Large intestine","Rectum",1],
+["Which organ produces bile?","Liver","Kidney","Heart","Lung",0],
+["What is the removal of undigested food called?","Ingestion","Absorption","Egestion","Assimilation",2]]
+},
+{
+title:"Fibre to Fabric",icon:"🧶",
+lessons:[
+["1. Animal Fibres","Wool and silk are animal fibres. Wool is obtained from the fleece of sheep and some other animals. Silk is obtained from the cocoons of silkworms.","Wool-producing animals include sheep, yak, camel, goat and rabbit. Different breeds of sheep provide wool with different qualities."],
+["2. Processing Wool","The process of obtaining wool includes shearing, scouring, sorting, removing burrs, dyeing and rolling into yarn.","Shearing removes the fleece. Scouring washes it. Sorting separates fibres according to quality. The fibres are then processed and spun into yarn."],
+["3. Life Cycle of a Silkworm","The silk moth lays eggs. The eggs hatch into larvae called silkworms. These larvae feed on mulberry leaves and produce silk fibres to form a cocoon.","The cocoon is a protective covering around the developing pupa. Silk fibres are obtained by processing cocoons. This process is called reeling."]
+],
+notes:["Wool and silk are animal fibres.","Shearing means removing fleece.","Scouring means washing wool.","Silkworm larvae feed on mulberry leaves.","Silk is obtained from cocoons."],
+worksheet:[
+["Which is an animal fibre?","Cotton","Jute","Wool","Flax",2],
+["Which animal is a source of wool?","Sheep","Hen","Dog","Elephant",0],
+["What is the washing of fleece called?","Shearing","Scouring","Sorting","Reeling",1],
+["Silkworms commonly feed on:","Neem leaves","Mango leaves","Mulberry leaves","Grass",2],
+["Silk is obtained from:","Seeds","Cocoons","Roots","Flowers",1]],
+quiz:[
+["What is the removal of fleece called?","Scouring","Shearing","Reeling","Sorting",1],
+["Which stage produces the cocoon?","Larva","Adult moth","Egg","Pupa only",0],
+["Which fibre comes from silkworms?","Jute","Wool","Silk","Cotton",2]]
+},
+{
+title:"Heat",icon:"🌡️",
+lessons:[
+["1. Temperature and Heat","Heat is a form of energy that flows from a hotter object to a colder object. Temperature tells us how hot or cold something is.","A thermometer is used to measure temperature. Clinical thermometers are used to measure human body temperature, while laboratory thermometers are used in experiments."],
+["2. Measuring Temperature","The Celsius scale is commonly used to measure temperature. A laboratory thermometer usually has a wider range than a clinical thermometer.","A laboratory thermometer should be read while its bulb is still in contact with the substance. It should not be used to measure body temperature."],
+["3. Transfer of Heat","Heat can be transferred by conduction, convection and radiation. Conduction is common in solids. Convection occurs in liquids and gases. Radiation does not require a medium.","Dark-coloured surfaces absorb more heat than light-coloured surfaces. This is why light-coloured clothing is often preferred in summer."]
+],
+notes:["Heat flows from hot to cold objects.","Temperature is measured using a thermometer.","Conduction mainly occurs in solids.","Convection occurs in fluids.","Radiation does not need a medium."],
+worksheet:[
+["Heat flows naturally from:","Cold to hot","Hot to cold","Both equally","Neither",1],
+["Which instrument measures temperature?","Barometer","Thermometer","Ammeter","Compass",1],
+["Which mode of heat transfer occurs in solids?","Conduction","Convection","Radiation only","Reflection",0],
+["Which mode does not need a medium?","Conduction","Convection","Radiation","None",2],
+["Dark surfaces generally:","Absorb more heat","Absorb no heat","Reflect all heat","Produce cold",0]],
+quiz:[
+["What is the SI unit of temperature?","Kelvin","Metre","Watt","Joule",0],
+["Which is a good conductor of heat?","Wood","Plastic","Copper","Rubber",2],
+["Convection mainly occurs in:","Solids","Liquids and gases","Vacuum","Metals only",1]]
+},
+{
+title:"Acids, Bases and Salts",icon:"🧪",
+lessons:[
+["1. Understanding Acids and Bases","Substances can be classified as acidic, basic or neutral. Lemon juice and vinegar are examples of acidic substances. Soap solution and lime water are examples of basic substances.","Acids and bases can be identified using indicators. Indicators change colour in the presence of acidic or basic substances."],
+["2. Natural Indicators","Litmus is a natural indicator obtained from lichens. Blue litmus turns red in an acidic solution. Red litmus turns blue in a basic solution.","Turmeric is another natural indicator. It turns reddish-brown in a basic solution and remains yellow in an acidic solution."],
+["3. Neutralisation","When an acid reacts with a base, salt and water are formed. This reaction is called neutralisation.","Neutralisation has everyday uses. For example, antacids help relieve excess stomach acidity. Farmers may treat acidic soil with suitable bases such as lime."]
+],
+notes:["Lemon juice is acidic.","Soap solution is basic.","Blue litmus turns red in acid.","Red litmus turns blue in base.","Acid + Base → Salt + Water."],
+worksheet:[
+["Vinegar is generally:","Acidic","Basic","Neutral","None",0],
+["Blue litmus in acid becomes:","Blue","Red","Green","Yellow",1],
+["Which is a natural indicator?","Plastic","Turmeric","Sugar","Salt",1],
+["Neutralisation produces:","Only acid","Only base","Salt and water","Oxygen",2],
+["Soap solution is generally:","Acidic","Basic","Always neutral","None",1]],
+quiz:[
+["Which substance is acidic?","Lemon juice","Soap","Lime water","Baking soda solution",0],
+["Turmeric changes to reddish-brown in:","Acid","Base","Water","Oil",1],
+["What is the reaction between acid and base called?","Evaporation","Neutralisation","Condensation","Freezing",1]]
+},
+{
+title:"Physical and Chemical Changes",icon:"⚗️",
+lessons:[
+["1. Physical Changes","A physical change is a change in which the composition of a substance remains the same. Changes in shape, size or state are often physical changes.","Melting of ice, cutting paper and dissolving sugar in water are examples of physical changes. Many physical changes can be reversed."],
+["2. Chemical Changes","A chemical change produces one or more new substances with different properties. Such changes are also called chemical reactions.","Burning of paper, rusting of iron and digestion of food are examples of chemical changes. Chemical changes are often difficult to reverse."],
+["3. Rusting and Crystallisation","Iron rusts when it comes in contact with oxygen and moisture. Painting and applying oil or grease can help prevent rusting.","Crystallisation is a method of obtaining pure crystals of a substance from its solution. It is useful for purifying substances such as copper sulphate."]
+],
+notes:["Physical changes do not create a new substance.","Chemical changes create new substances.","Rusting requires oxygen and moisture.","Painting can prevent rusting.","Crystallisation helps purify substances."],
+worksheet:[
+["Melting ice is a:","Chemical change","Physical change","Both","Neither",1],
+["Rusting of iron is a:","Physical change","Chemical change","Temporary change","None",1],
+["Rusting requires:","Only sunlight","Oxygen and moisture","Only nitrogen","Only heat",1],
+["Which can help prevent rusting?","Painting","Adding water","Scratching","Heating continuously",0],
+["Crystallisation is used for:","Purification","Burning","Freezing","Digestion",0]],
+quiz:[
+["Burning of paper forms:","No new substance","New substances","Only water","Only ice",1],
+["Which is usually reversible?","Burning wood","Rusting","Melting ice","Cooking food",2],
+["What is rusting an example of?","Chemical change","Physical change","Change of state","None",0]]
+},
+{
+title:"Weather, Climate and Adaptations",icon:"🌦️",
+lessons:[
+["1. Weather and Climate","Weather is the day-to-day condition of the atmosphere at a place. It includes temperature, humidity, rainfall, wind speed and direction.","Climate is the average weather pattern of a place over a long period. Weather can change quickly, while climate describes long-term patterns."],
+["2. Weather Instruments","A thermometer measures temperature. A rain gauge measures rainfall. A wind vane indicates wind direction, and an anemometer measures wind speed.","Weather information helps people plan farming, transport and daily activities. Weather reports use observations and measurements."],
+["3. Adaptations to Climate","Polar bears have thick fur and a layer of fat that help them survive in extremely cold conditions. Penguins also have adaptations that help them conserve heat.","Tropical rainforests are warm and receive heavy rainfall. Animals such as monkeys and toucans have features suited to life in these forests."]
+],
+notes:["Weather describes daily atmospheric conditions.","Climate is a long-term pattern.","An anemometer measures wind speed.","Polar bears have thick fur and body fat.","Rainforests are warm and receive heavy rainfall."],
+worksheet:[
+["Weather describes:","Daily atmospheric conditions","Only soil","Only ocean depth","Earth's age",0],
+["Which instrument measures rainfall?","Thermometer","Rain gauge","Compass","Anemometer",1],
+["An anemometer measures:","Rainfall","Temperature","Wind speed","Humidity only",2],
+["Polar bears have:","Thin skin","Thick fur and fat","No insulation","Scales",1],
+["Climate describes:","One afternoon","Long-term weather patterns","One rainfall event","A single storm",1]],
+quiz:[
+["Which instrument measures wind direction?","Wind vane","Rain gauge","Thermometer","Clock",0],
+["Which habitat is usually warm and wet?","Polar region","Tropical rainforest","Desert at night","Glacier",1],
+["Weather changes over:","Only centuries","Short periods","Millions of years only","Never",1]]
+},
+{
+title:"Winds, Storms and Cyclones",icon:"🌪️",
+lessons:[
+["1. Air Pressure and Wind","Air exerts pressure in all directions. Air moves from a region of higher pressure towards a region of lower pressure. Moving air is called wind.","Unequal heating of the Earth's surface creates differences in air pressure. Warm air rises, and cooler air moves in to take its place."],
+["2. Storms and Cyclones","A cyclone is a large system of strong winds rotating around a low-pressure region. It can bring heavy rainfall, powerful winds and flooding.","Cyclones form over warm ocean waters under suitable atmospheric conditions. Weather agencies monitor them and issue warnings to protect people."],
+["3. Safety and Protection","People should follow official weather warnings, move to safer buildings and avoid floodwater and fallen electric wires during severe storms.","Emergency supplies, safe shelters and evacuation plans reduce the risk of injury and property damage."]
+],
+notes:["Air moves from high to low pressure.","Warm air rises.","Cyclones involve rotating winds.","Warm ocean water helps cyclone formation.","Follow official warnings during storms."],
+worksheet:[
+["Wind is:","Moving air","Still water","Moving soil","Sunlight",0],
+["Air moves from:","Low to high pressure","High to low pressure","Hot to cold objects only","Neither",1],
+["Cyclones involve:","Rotating winds","No air movement","Only snow","Only earthquakes",0],
+["Cyclones often develop over:","Cold deserts","Warm ocean waters","Mountains only","Frozen lakes",1],
+["During a cyclone, people should:","Ignore warnings","Stay near electric wires","Follow safety instructions","Enter floodwater",2]],
+quiz:[
+["Warm air generally:","Rises","Always sinks","Becomes solid","Disappears",0],
+["A cyclone is associated with:","Low pressure","No pressure","Only high pressure","Vacuum",0],
+["What helps protect people during cyclones?","Ignoring forecasts","Early warnings","Going to beaches","Standing under trees",1]]
+},
+{
+title:"Soil",icon:"🌍",
+lessons:[
+["1. Soil Formation","Soil is formed over a long period by the weathering of rocks. Wind, water, temperature changes and living organisms help break rocks into smaller particles.","Soil contains mineral particles, humus, water, air and living organisms. Humus is the dark organic matter formed from decayed plants and animals."],
+["2. Soil Profile and Types","A soil profile shows different layers of soil. The topsoil contains much humus and supports many plants. Below it are subsoil and weathered rock layers.","Sandy soil has larger particles and drains water quickly. Clayey soil has very fine particles and retains more water. Loamy soil is a mixture that is generally suitable for plant growth."],
+["3. Soil and Water","Percolation is the movement of water through soil. Different soils have different water-holding capacities and rates of water absorption.","Soil supports plant growth and provides habitats for organisms. Preventing soil erosion through vegetation and responsible land use is important."]
+],
+notes:["Soil forms through weathering of rocks.","Humus comes from decayed organisms.","Topsoil is rich in humus.","Sandy soil drains water quickly.","Loamy soil is generally suitable for many crops."],
+worksheet:[
+["Soil is formed mainly by:","Weathering of rocks","Melting metals","Burning plastic","Evaporation",0],
+["Humus comes from:","Decayed plants and animals","Pure water","Sand only","Air",0],
+["Which soil drains water quickly?","Clayey","Sandy","Heavy loam","None",1],
+["Which soil is often suitable for plant growth?","Loamy","Pure gravel","Rock only","Dry dust",0],
+["Movement of water through soil is called:","Condensation","Percolation","Freezing","Digestion",1]],
+quiz:[
+["Which layer is usually richest in humus?","Topsoil","Bedrock","Deep rock","None",0],
+["Which soil has very fine particles?","Sandy","Clayey","Gravel","Pebble",1],
+["Plant cover helps prevent:","Soil erosion","Photosynthesis","Rainfall","All weather",0]]
+},
+{
+title:"Respiration in Organisms",icon:"🫁",
+lessons:[
+["1. What is Respiration?","Respiration is the process by which food is broken down in cells to release energy. All living organisms need energy to carry out life processes.","Breathing and cellular respiration are not the same. Breathing involves taking in oxygen and releasing carbon dioxide, while cellular respiration releases energy from food."],
+["2. Aerobic and Anaerobic Respiration","Aerobic respiration takes place in the presence of oxygen. It releases energy from food and produces carbon dioxide and water.","Anaerobic respiration occurs without oxygen. In yeast, it can produce alcohol and carbon dioxide. During vigorous exercise, muscle cells may temporarily use anaerobic respiration."],
+["3. Breathing in Different Organisms","Humans breathe using lungs. Fish use gills to obtain dissolved oxygen from water. Earthworms exchange gases through their moist skin.","Insects breathe through tiny openings called spiracles connected to air tubes. Plants exchange gases mainly through stomata and other surfaces."]
+],
+notes:["Respiration releases energy from food.","Aerobic respiration requires oxygen.","Yeast can respire anaerobically.","Fish use gills.","Insects use spiracles and air tubes."],
+worksheet:[
+["Respiration releases:","Energy","Only water","Only sunlight","Soil",0],
+["Aerobic respiration requires:","Nitrogen","Oxygen","Hydrogen","None",1],
+["Fish breathe using:","Lungs only","Gills","Spiracles","Skin only",1],
+["Yeast can perform:","Anaerobic respiration","Photosynthesis only","No respiration","Digestion only",0],
+["Insects breathe through:","Gills","Spiracles","Leaves","Roots",1]],
+quiz:[
+["Which gas is generally used in aerobic respiration?","Oxygen","Nitrogen","Helium","Hydrogen",0],
+["Which organism can exchange gases through moist skin?","Earthworm","Bird","Fish only","Butterfly only",0],
+["What is the main purpose of respiration?","Release energy","Make sunlight","Form soil","Produce food in leaves",0]]
+}
+];
+
+const vocabulary=[
+["Absorption","Taking digested nutrients into the blood."],
+["Acid","A substance that turns blue litmus red."],
+["Adaptation","A feature that helps an organism survive in its environment."],
+["Aerobic respiration","Respiration that takes place in the presence of oxygen."],
+["Anemometer","An instrument used to measure wind speed."],
+["Assimilation","The use of absorbed nutrients by the body."],
+["Base","A substance that turns red litmus blue."],
+["Chlorophyll","The green pigment that absorbs sunlight."],
+["Climate","The average weather pattern of a place over a long period."],
+["Conduction","Transfer of heat through a material without bulk movement."],
+["Convection","Transfer of heat through the movement of fluids."],
+["Cocoon","A protective covering formed by a silkworm larva."],
+["Digestion","Breaking down food into simpler substances."],
+["Egestion","Removal of undigested food from the body."],
+["Fleece","The woolly covering of a sheep or other wool-bearing animal."],
+["Humus","Dark organic matter formed from decayed organisms."],
+["Indicator","A substance used to identify acidic or basic solutions."],
+["Ingestion","Taking food into the body."],
+["Neutralisation","Reaction of an acid with a base to form salt and water."],
+["Nutrition","The process of obtaining and using food."],
+["Percolation","Movement of water through soil."],
+["Photosynthesis","The process by which green plants prepare food using sunlight."],
+["Pseudopodia","Temporary projections used by Amoeba for movement and feeding."],
+["Radiation","Transfer of heat without requiring a medium."],
+["Reeling","The process of obtaining silk thread from cocoons."],
+["Respiration","The process of releasing energy from food in cells."],
+["Rumination","Bringing swallowed food back to the mouth for chewing."],
+["Scouring","Washing of fleece to remove dirt and grease."],
+["Shearing","Removing the fleece of a sheep."],
+["Soil profile","A vertical section showing the layers of soil."],
+["Stomata","Tiny openings on leaves that allow gas exchange."],
+["Weather","The day-to-day condition of the atmosphere."]
+];
+
+function showPage(id,button){
+ document.querySelectorAll("section.page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo(0,0);
+}
+function openPage(id){
+ showPage(id);
+}
+function loadProgress(){
+ let done=JSON.parse(localStorage.getItem("blDone")||"{}");
+ let count=Object.keys(done).length;
+ document.getElementById("completed").textContent=count;
+ document.getElementById("homeProgress").style.width=(count/10*100)+"%";
+ document.getElementById("progressText").textContent=count+" of 10 worksheets completed.";
+}
+function chapterCard(c,i){
+ return `<div class="card chapter-card" onclick="openChapter(${i})">
+ <div class="number">${i+1}</div><h3>${c.icon} ${c.title}</h3>
+ <p>Three learning sections · Important notes · Video resource</p>
+ <span class="muted">Explore chapter →</span></div>`;
+}
+function renderChapters(){
+ document.getElementById("chapterGrid").innerHTML=chapters.map(chapterCard).join("");
+}
+function openChapter(i){
+ let c=chapters[i];
+ document.getElementById("chapterContent").innerHTML=`
+ <div class="hero"><div class="eyebrow">CHAPTER ${i+1} OF 10</div>
+ <h1>${c.icon} ${c.title}</h1><p>Read the lessons carefully and use the revision notes to strengthen your understanding.</p>
+ <button class="btn primary" onclick="openWorksheet(${i})">Attempt Worksheet →</button>
+ </div>
+ <h2>Chapter Lessons</h2>
+ ${c.lessons.map(l=>`<div class="lesson"><h3>${l[0]}</h3><p>${l[1]}</p><p>${l[2]}</p></div>`).join("")}
+ <h2>Important Notes</h2>
+ <div class="lesson"><ul>${c.notes.map(n=>`<li>${n}</li>`).join("")}</ul></div>
+ <h2>Explanation Video</h2>
+ <div class="card"><p>Watch a chapter-specific educational explanation.</p>
+ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("Class 7 NCERT Science "+c.title+" explanation") }">▶ Find ${c.title} explanation videos on YouTube</a>
+ <p class="muted">Choose an appropriate educational video. External video availability may change.</p></div>
+ <div class="actions"><button class="btn primary" onclick="openQuiz(${i})">Take Chapter Quiz</button><button class="btn" onclick="openWorksheet(${i})">Practice Worksheet</button></div>`;
+ showPage("chapterDetail");
+}
+function renderNotes(){
+ document.getElementById("notesContent").innerHTML=chapters.map((c,i)=>
+ `<div class="lesson"><h3>${i+1}. ${c.title}</h3><ul>${c.notes.map(n=>`<li>${n}</li>`).join("")}</ul></div>`).join("");
+}
+function renderWorksheets(){
+ document.getElementById("worksheetGrid").innerHTML=chapters.map((c,i)=>{
+ let done=JSON.parse(localStorage.getItem("blDone")||"{}");
+ return `<div class="card"><div class="number">${i+1}</div><h3>${c.title}</h3>
+ <p>5 questions · 10 marks</p>
+ <p>${done[i]!==undefined?"Last score: "+done[i]+"/10":"Not attempted yet"}</p>
+ <button class="btn primary" onclick="openWorksheet(${i})">Open Worksheet</button></div>`;
+ }).join("");
+}
+function renderQuizzes(){
+ document.getElementById("quizGrid").innerHTML=chapters.map((c,i)=>
+ `<div class="card"><div class="number">${i+1}</div><h3>${c.title}</h3><p>3 MCQs · Knowledge check</p>
+ <button class="btn primary" onclick="openQuiz(${i})">Start Quiz</button></div>`).join("");
+}
+function openWorksheet(i){
+ let c=chapters[i];
+ document.getElementById("worksheetContent").innerHTML=`
+ <h2>Worksheet ${i+1}: ${c.title}</h2><p class="muted">Each correct answer carries 2 marks. Total: 10 marks.</p>
+ <form id="worksheetForm">${c.worksheet.map((q,j)=>`
+ <div class="question"><b>${j+1}. ${q[0]}</b>
+ ${q.slice(1,5).map((a,k)=>`<label><input type="radio" name="q${j}" value="${k}" required>${a}</label>`).join("")}</div>`).join("")}
+ <button class="btn primary" type="submit">Submit Worksheet</button></form>
+ <div class="result" id="worksheetResult"></div>`;
+ document.getElementById("worksheetForm").onsubmit=e=>{
+ e.preventDefault();let score=0;
+ c.worksheet.forEach((q,j)=>{
+ if(Number(new FormData(e.target).get("q"+j))===q[5])score+=2;
+ });
+ let done=JSON.parse(localStorage.getItem("blDone")||"{}");
+ done[i]=score;localStorage.setItem("blDone",JSON.stringify(done));
+ let result=document.getElementById("worksheetResult");
+ result.style.display="block";
+ result.innerHTML=`<h3>Your Score: ${score}/10</h3><p>${score>=8?"Excellent work!":score>=5?"Good effort. Revise the chapter and try again.":"Keep practising. Read the lessons and attempt again."}</p>
+ <button class="btn" onclick="openWorksheet(${i})">Try Again</button>`;
+ e.target.querySelectorAll("input").forEach(x=>x.disabled=true);
+ e.target.querySelector("button").disabled=true;
+ loadProgress();renderWorksheets();
+ };
+ showPage("worksheetDetail");
+}
+function openQuiz(i){
+ let c=chapters[i];
+ document.getElementById("quizContent").innerHTML=`
+ <h2>Quiz: ${c.title}</h2><p class="muted">3 questions · 1 mark each.</p>
+ <form id="quizForm">${c.quiz.map((q,j)=>`
+ <div class="question"><b>${j+1}. ${q[0]}</b>
+ ${q.slice(1,5).map((a,k)=>`<label><input type="radio" name="q${j}" value="${k}" required>${a}</label>`).join("")}</div>`).join("")}
+ <button class="btn primary" type="submit">Check Answers</button></form>
+ <div class="result" id="quizResult"></div>`;
+ document.getElementById("quizForm").onsubmit=e=>{
+ e.preventDefault();let score=0;
+ c.quiz.forEach((q,j)=>{
+ let selected=Number(new FormData(e.target).get("q"+j));
+ if(selected===q[5])score++;
+ });
+ let result=document.getElementById("quizResult");
+ result.style.display="block";
+ result.innerHTML=`<h3>Quiz Score: ${score}/3</h3>
+ ${c.quiz.map((q,j)=>`<p>${j+1}. Correct answer: <b>${q[q[5]+1]}</b></p>`).join("")}
+ <button class="btn" onclick="openQuiz(${i})">Try Again</button>`;
+ e.target.querySelectorAll("input").forEach(x=>x.disabled=true);
+ e.target.querySelector("button").disabled=true;
+ };
+ showPage("quizDetail");
+}
+function renderVocab(){
+ let term=document.getElementById("vocabSearch").value.toLowerCase();
+ document.getElementById("vocabGrid").innerHTML=vocabulary.filter(v=>
+ v[0].toLowerCase().includes(term)||v[1].toLowerCase().includes(term))
+ .map(v=>`<div><b>${v[0]}</b><p>${v[1]}</p></div>`).join("")||"<p>No matching words found.</p>";
+}
+function sendMessage(){
+ let input=document.getElementById("chatInput"),question=input.value.trim();
+ if(!question)return;
+ addMessage(question,"user");input.value="";
+ let q=question.toLowerCase();
+ let answer="I can help with Class 7 Science topics such as nutrition, photosynthesis, digestion, heat, acids, physical and chemical changes, weather, cyclones, soil and respiration. Please ask a more specific question.";
+ const knowledge=[
+ [/photosynthesis|plant.*food/,"Photosynthesis is the process by which green plants make food using carbon dioxide, water and sunlight in the presence of chlorophyll. Oxygen is released."],
+ [/respiration|breath/,"Respiration is the process in which cells break down food to release energy. Breathing helps exchange gases, while cellular respiration releases energy."],
+ [/acid|litmus|base/,"Acids turn blue litmus red. Bases turn red litmus blue. An acid reacts with a base in neutralisation to form salt and water."],
+ [/heat|temperature|conduction/,"Heat flows from a hotter object to a colder one. Heat can transfer by conduction, convection and radiation."],
+ [/soil|humus/,"Soil forms through the weathering of rocks. It contains mineral particles, humus, water and air. Loamy soil is generally useful for growing plants."],
+ [/cyclone|storm|wind/,"Air moves from high pressure to low pressure. Cyclones are rotating wind systems associated with low pressure and can bring severe weather."],
+ [/digest|stomach|intestine/,"Digestion breaks food into simpler substances. In humans, digestion begins in the mouth and most nutrient absorption occurs in the small intestine."],
+ [/wool|silk|silkworm/,"Wool is obtained from the fleece of animals such as sheep. Silk is obtained from silkworm cocoons."],
+ [/weather|climate/,"Weather describes short-term atmospheric conditions. Climate describes the average weather pattern over a long period."],
+ [/physical|chemical|rust/,"A physical change does not create a new substance. A chemical change creates one or more new substances. Rusting is a chemical change."],
+ [/fibre|fabric/,"Wool and silk are animal fibres. Wool comes from animal fleece, while silk comes from silkworm cocoons."]
+ ];
+ for(let [pattern,response] of knowledge){if(pattern.test(q)){answer=response;break;}}
+ if(/\bwhy\b/.test(q))answer+=" Think about the process involved and how it helps the organism or material.";
+ setTimeout(()=>addMessage(answer,"bot"),250);
+}
+function addMessage(text,type){
+ let el=document.createElement("div");el.className="message "+type;el.textContent=text;
+ let box=document.getElementById("messages");box.appendChild(el);box.scrollTop=box.scrollHeight;
+}
+renderChapters();renderNotes();renderWorksheets();renderQuizzes();renderVocab();loadProgress();
+</script>
+</body>
+</html>
